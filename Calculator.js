@@ -5,11 +5,17 @@ let overwrite = true;
 
 const currentEl = document.getElementById('current');
 const historyEl = document.getElementById('history');
+const operatorLabels = {
+  '+': '+',
+  '-': '-',
+  '*': 'x',
+  '/': '/'
+};
 
 function updateDisplay() {
   currentEl.textContent = current;
   historyEl.textContent = previous !== null && operator
-    ? `${previous} ${operator}`
+    ? `${previous} ${operatorLabels[operator]}`
     : '\u00A0';
 }
 
@@ -55,8 +61,8 @@ function calculate() {
   switch (operator) {
     case '+': result = a + b; break;
     case '-': result = a - b; break;
-    case '×': result = a * b; break;
-    case '÷': result = b === 0 ? 'Error' : a / b; break;
+    case '*': result = a * b; break;
+    case '/': result = b === 0 ? 'Error' : a / b; break;
     default: return;
   }
 
@@ -88,14 +94,13 @@ function toggleSign() {
   updateDisplay();
 }
 
-// Keyboard support
 document.addEventListener('keydown', (e) => {
   if (e.key >= '0' && e.key <= '9') inputDigit(e.key);
   else if (e.key === '.') inputDecimal();
   else if (e.key === '+') chooseOperator('+');
   else if (e.key === '-') chooseOperator('-');
-  else if (e.key === '*') chooseOperator('×');
-  else if (e.key === '/') { e.preventDefault(); chooseOperator('÷'); }
+  else if (e.key === '*') chooseOperator('*');
+  else if (e.key === '/') { e.preventDefault(); chooseOperator('/'); }
   else if (e.key === 'Enter' || e.key === '=') calculate();
   else if (e.key === 'Backspace') deleteLast();
   else if (e.key === 'Escape') clearAll();
